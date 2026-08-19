@@ -1,0 +1,152 @@
+GUIDE DE DEMARRAGE — GRID Gestion SAV
+======================================
+
+Prérequis
+---------
+- PHP 8.2 ou supérieur
+- Composer
+- Node.js et npm
+- SQLite (fourni avec PHP dans la plupart des installations)
+
+
+1. PREMIERE INSTALLATION
+------------------------
+Ouvrir un terminal dans le dossier backend :
+
+    cd "/home/ongou/Desktop/projects/intek projects/backend"
+
+Installer les dépendances PHP et JavaScript :
+
+    composer install
+    npm install
+
+Créer le fichier .env s'il n'existe pas :
+
+    cp .env.example .env
+
+Générer la clé Laravel :
+
+    php artisan key:generate
+
+Créer les tables et les comptes de démonstration :
+
+    php artisan migrate --seed
+
+Compiler l'interface :
+
+    npm run build
+
+
+2. LANCEMENT QUOTIDIEN (RECOMMANDE)
+-----------------------------------
+Dans le dossier backend, lancer une seule commande :
+
+    composer run dev
+
+Cette commande démarre automatiquement :
+- Laravel : http://127.0.0.1:8000
+- Vite (interface pendant le développement)
+- La file d'attente Laravel
+- Reverb / WebSocket sur le port 8080
+
+Reverb permet la synchronisation instantanée entre les navigateurs :
+notifications, voix, fermeture, affectation et mise à jour des dashboards.
+
+Ouvrir ensuite dans le navigateur :
+
+    http://127.0.0.1:8000
+
+Pour arrêter l'application, revenir dans le terminal et faire :
+
+    Ctrl + C
+
+
+3. TEST AVEC PLUSIEURS ROLES
+----------------------------
+Ouvrir deux fenêtres de navigateur ou deux profils différents.
+Connexion ADS :
+    Email    : ads@sav.local
+    Mot de passe : Ads@2026
+
+Connexion Chef de Service :
+    Email    : chef@sav.local
+    Mot de passe : Chef@2026
+
+Les comptes techniciens sont disponibles après le seeding de la base.
+
+Conseil : ne pas utiliser le même profil de navigateur pour deux rôles si vous
+souhaitez conserver les sessions séparées. Deux navigateurs ou deux profils
+Chrome sont préférables.
+
+
+4. SI LA VOIX OU LES NOTIFICATIONS TEMPS REEL NE FONCTIONNENT PAS
+-----------------------------------------------------------------
+1. Vérifier que la commande "composer run dev" est toujours ouverte.
+2. Vérifier que le bouton haut-parleur dans la barre latérale est activé.
+3. Cliquer sur le bouton éclair pour tester le son et autoriser l'audio dans le
+   navigateur si celui-ci le demande.
+4. Actualiser une seule fois la page après une nouvelle compilation.
+
+
+5. REINITIALISER LA BASE POUR DE NOUVEAUX TESTS (ATTENTION)
+-----------------------------------------------------------
+Cette commande supprime toutes les données de la base puis recrée les comptes
+et les données de démonstration :
+
+    php artisan migrate:fresh --seed
+
+Ne l'utilisez pas si vous devez conserver vos tickets réels.
+
+
+6. COMMANDES UTILES
+------------------
+Compiler l'interface de production :
+    npm run build
+
+Lancer les tests :
+    php artisan test
+
+Vérifier les routes API :
+    php artisan route:list
+
+
+some adds on if not install already
+I found one runnable project: `backend` — a Laravel 12 + React/Vite application.
+
+Download/install on a new computer:
+
+- PHP 8.2+ with these extensions enabled: `pdo_sqlite`, `sqlite3`, `mbstring`, `xml`/`dom`, `curl`, `gd`, `zip`, `fileinfo`, `openssl`.
+- Composer 2.x.
+- Node.js 22.12+ (Node 22 LTS is ideal) and npm.
+- A modern browser (Chrome, Edge, Firefox).
+- Git, if you will clone the project rather than copy the folder.
+
+You do **not** need to install MySQL, Redis, Docker, a separate WebSocket server, or a mail server for the default local setup. The project uses SQLite, Laravel’s database queue/cache, and starts its Reverb WebSocket server itself.
+
+After copying/cloning the project, run inside `backend`:
+
+```bash
+composer install
+npm ci
+cp .env.example .env
+php artisan key:generate
+php artisan migrate --seed
+npm run build
+composer run dev
+```
+
+Then open `http://127.0.0.1:8000`.
+
+Important files/data to bring from the old computer if needed:
+
+- `.env` — only if it contains your real mail/SMS/API credentials or custom settings. Do not commit/share it publicly.
+- `database/database.sqlite` — only if you need to preserve existing tickets and records. Otherwise `php artisan migrate --seed` creates fresh demo data.
+- Any user-uploaded files kept under `storage/app/` (if applicable).
+
+Optional external accounts/configuration, only for live functionality:
+
+- Twilio credentials for real SMS.
+- SMTP credentials for real email sending.
+- AWS/S3 credentials only if you change storage to S3.
+
+All PHP, React, Tailwind, Vite, Reverb, PDF, QR-code, Pusher, and Twilio libraries are downloaded automatically by `composer install` and `npm ci`; you do not install those individually.

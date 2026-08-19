@@ -1,0 +1,36 @@
+# Guide de démarrage rapide InTek SAV
+
+
+to run the application:
+
+Depuis le dossier du projet :
+
+```bash
+cd "/home/ongou/Desktop/projects/intek projects/backend"
+php artisan serve
+```
+
+Puis ouvrez l’adresse affichée, généralement :
+
+```text
+http://127.0.0.1:8000
+```
+
+Pour activer le moteur automatique SLA/responsabilisation pendant vos tests, ouvrez un second terminal :
+
+```bash
+cd "/home/ongou/Desktop/projects/intek projects/backend"
+php artisan schedule:work
+```
+
+Optionnel, pour reconstruire l’interface après des modifications :
+
+```bash
+npm run build
+```
+
+Pour exécuter tous les tests :
+
+```bash
+php artisan test
+```

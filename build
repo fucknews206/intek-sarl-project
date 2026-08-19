@@ -1,0 +1,247 @@
+voici comment le systeme doit functioner
+noter quil ya trois ecteur  dans le systeme l'ads,le chef de service et le technicien
+l'ads prends la requete du client il envoie ca au chef
+le chef choisit le technicien apropries pour faire la tache la et des que la tache est fini le technicien
+notify le chef qui notify l'ads qui appele le clients
+
+
+
+    details:
+    se que l'ads doit mettres dans le ticket(
+    titre:model de l'appareil et accesoire
+    nom et contact du clients
+    type d'interventions:inernal et external( internal le client amen l'appareil a l'entreprise meme et external un technicien se deplace pour partir arranger ca)
+    etat:guarantee ou non guarantee
+    relatif a une entreprise ou a un individu
+    assination: a yaounde ou a douala la ou la machine est
+    status:en cours, attente de reponse du client, ferme, attente de sortie, SAV: S'IL faut envoyer a douala ou a yaounde pour un depanage
+    numero de serie de lequipment
+    description du probleme du client
+    )
+    
+    le technicien doit commenter le ticket quand il voit ca
+    commenter( c'est expliquer ce que tu a vue apres avoir diagnostique) puis on prend les information du client pour savoir soit il a largent pour payer ou autres
+    le systemedoit enregistre les technicien dans la platform avec la l'appareil qu'il maitrise le plus
+     
+     donc dans le chef de service doit pouvoir avoir deja avoir les option pour  directement assigner une tache a un technicien des que le ticket arrive
+     
+ plusieur appareil peut etre mit dans un ticket
+ note:la tache c'est le fait d'assigner un ticket a un technicien  qui a fait par le chef de service
+
+En plus de tes idées, voici des fonctionnalités qui apporteraient une vraie valeur.
+
+1. Notifications intelligentes (ton idée)
+
+Notification dès qu'un ticket est créé.
+
+Notification au chef des services techniques lorsqu'un nouveau ticket attend une affectation.
+
+Notification au technicien lorsqu'un ticket lui est attribué.
+
+Notification à l'ADS lorsque le diagnostic est terminé.
+
+
+2. Rappels vocaux automatiques (ton idée)
+
+Au lieu d'une simple notification, la plateforme peut envoyer une alerte vocale si aucune action n'a été effectuée.
+
+Exemple :
+
+> « Bonjour. Le ticket n°254 vous a été attribué il y a 30 minutes. Veuillez le consulter afin de respecter le délai de traitement. »
+
+
+
+
+---
+
+3. Suivi du délai en temps réel
+
+Chaque ticket affiche un compteur.
+
+Exemple :
+
+🟢 48 h restantes
+
+🟡 24 h restantes
+
+🟠 12 h restantes
+
+🔴 2 h restantes
+
+
+Tout le monde sait immédiatement les tickets urgents.
+
+
+---
+
+4. Priorisation automatique des tickets
+
+La plateforme classe automatiquement les tickets selon leur urgence.
+
+Exemple :
+
+Critique
+
+Urgent
+
+Normal
+
+
+Les tickets proches des 48 h remontent automatiquement en haut de la liste.
+
+
+---
+
+5. Escalade automatique (ton idée améliorée)
+
+Si un utilisateur ne traite pas son ticket dans le délai prévu :
+
+rappel au technicien ;
+
+puis rappel vocal ;
+
+si toujours rien, notification au chef ;
+
+si le chef ne réagit pas, notification au directeur technique.
+
+
+Ainsi, aucun ticket ne reste oublié.
+
+
+---
+
+6. Attribution intelligente des tickets
+
+Au lieu que le chef cherche lui-même le bon technicien, la plateforme lui propose automatiquement les techniciens les plus adaptés selon :
+
+leurs compétences ;
+
+leur spécialité (ordinateur, imprimante, téléphone, etc.) ;
+
+leur disponibilité ;
+
+leur charge de travail.
+
+
+Le chef valide simplement la proposition.
+
+
+---
+
+7. Tableau de bord
+
+Le responsable voit immédiatement :
+
+nombre de tickets en attente ;
+
+tickets en retard ;
+
+tickets terminés ;
+
+délai moyen de traitement ;
+
+technicien le plus rapide.
+
+
+
+---
+
+8. Suivi du client
+
+Le client peut recevoir automatiquement un SMS ou un e-mail :
+
+appareil reçu ;
+
+diagnostic en cours ;
+
+diagnostic terminé ;
+
+devis disponible ;
+
+appareil prêt.
+
+
+Ainsi, le client n'a plus besoin d'appeler l'entreprise.
+
+
+---
+
+9. Historique complet
+
+Chaque action est enregistrée :
+
+qui a créé le ticket ;
+
+qui l'a affecté ;
+
+qui l'a modifié ;
+
+à quelle heure.
+
+
+Cela facilite le suivi et les audits.
+
+
+---
+
+10. Recherche rapide
+
+Pouvoir retrouver un ticket grâce :
+
+au numéro ;
+
+au nom du client ;
+
+au numéro de téléphone ;
+
+au numéro de série de l'appareil.
+
+
+---
+
+12. Statistiques
+
+La plateforme génère automatiquement des rapports :
+
+temps moyen de traitement ;
+
+appareils les plus souvent en panne ;
+
+technicien ayant traité le plus de tickets ;
+
+pourcentage de tickets respectant les 48 h.
+
+
+
+---
+
+Ce que je te conseille
+
+Si tu veux vraiment impressionner le jury, je mettrais l'accent sur une fonctionnalité forte : un moteur intelligent de gestion des délais.
+
+Par exemple, la plateforme surveille automatiquement chaque ticket :
+
+à la création : démarrage du compteur de 48 h ;
+
+à 24 h : premier rappel si aucune action ;
+
+à 36 h : rappel renforcé ;
+
+à 42 h : alerte au responsable ;
+
+à 46 h : alerte prioritaire à l'ADS si le diagnostic est prêt mais le client n'a pas encore été informé ;
+
+à 48 h : le ticket est marqué « hors délai » et le responsable reçoit un rapport.
+
+
+Ce système agit comme un assistant qui surveille les délais sans intervention humaine.
+
+Enfin, j'ajouterais une idée qui peut vraiment distinguer ton projet : un assistant IA. Il pourrait analyser la description de la panne saisie par l'ADS et suggérer automatiquement :
+
+le technicien le plus qualifié ;
+
+le niveau d'urgence ;
+
+les causes probables de la panne ;
+
+les pièces susceptibles d'être nécessaires.
